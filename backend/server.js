@@ -14,7 +14,7 @@ var publicPath = path.resolve(__dirname, "images");
 
 app.use("/images", express.static(publicPath));
 
-app.use("/images", function(request, response) {
+app.use("/images", function (request, response) {
     response.status(404).send("Image not found!");
 });
 
@@ -100,7 +100,9 @@ app.put("/lessons/:_id", async function (request, response) {
 
 });
 
-// Starts express server
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
+// Sets port for server
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+    console.log("Server is running on port " + port);
 });
