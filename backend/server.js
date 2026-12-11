@@ -1,11 +1,22 @@
 //Imports express and creates app 
 const express = require("express");
 const cors = require("cors");
+var path = require("path");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Static image middleware
+
+var publicPath = path.resolve(__dirname, "images");
+
+app.use("/images", express.static(publicPath));
+
+app.use("/images", function(request, response) {
+    response.status(404).send("Image not found!");
+});
 
 
 require("dotenv").config({ path: "./config.env" });
