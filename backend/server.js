@@ -11,7 +11,7 @@ app.use(express.json());
 require("dotenv").config({ path: "./config.env" });
 
 // MongoDB Atlas driver
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 
 
 // Builds connection string from config.env file
@@ -72,6 +72,22 @@ app.post("/orders", async function (request, response) {
     response.send(result);
 });
 
+// PUT route: update lesson info in mongodb
+app.put("/lessons/:_id", async function (request, response) {
+    var body = request.body;
+    let collection = await db.collection("lessons");
+    const query = {
+        _id: new ObjectId(request.params._id)
+
+    };
+    const updates = {
+        $set: request.body
+    };
+
+    result = await collection.updateOne(query, updates);
+    response.send(result);
+
+});
 
 // Starts express server
 app.listen(3000, () => {
