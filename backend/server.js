@@ -1,6 +1,12 @@
 //Imports express and creates app 
 const express = require("express");
+const cors = require("cors");
+
 const app = express();
+
+app.use(cors());
+app.use(express.json());
+
 
 require("dotenv").config({ path: "./config.env" });
 
@@ -54,6 +60,18 @@ app.get("/lessons", async (req, res) => {
     res.send(results);
 
 });
+
+// POST route: adds the order to orders collection
+
+app.post("/orders", async function (request, response) {
+    var body = request.body;
+
+    let collection = await db.collection("orders");
+    let result = await collection.insertOne(body);
+
+    response.send(result);
+});
+
 
 // Starts express server
 app.listen(3000, () => {
