@@ -1,9 +1,40 @@
-
-// Logger middleware
+//Imports express and creates app 
 const express = require("express");
-
 const app = express();
 
+require("dotenv").config({ path: "./config.env" });
+
+// MongoDB Atlas driver
+const { MongoClient } = require("mongodb");
+
+
+// Builds connection string from config.env file
+const uri =
+    process.env.MONGODB_PREFIX +
+    process.env.MONGODB_USERNAME +
+    ":" +
+    process.env.MONGODB_PASSWORD +
+    process.env.MONGODB_URL;
+
+// Creates mongodb client
+const client = new MongoClient(uri);
+
+
+// Connect to MongoDB
+async function connectToMongoDB() {
+    try {
+        await client.connect();
+        console.log("You are successfully connected to MongoDB!");
+        return client;
+    } catch (err) {
+        console.dir(err);
+    }
+}
+
+// Starts the connection
+connectToMongoDB();
+
+// Logger middleware
 app.use((req, res, next) => {
     console.log(`${req.method} ${req.url}`);
     next();
@@ -11,10 +42,6 @@ app.use((req, res, next) => {
 
 
 // GET /lesson route
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
-});
-
 app.get("/lessons", (req, res) => {
 
     const lessons = [
@@ -32,4 +59,9 @@ app.get("/lessons", (req, res) => {
 
     res.json(lessons);
 
+});
+
+// Starts express server
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
 });
