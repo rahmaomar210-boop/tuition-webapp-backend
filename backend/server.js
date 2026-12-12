@@ -100,6 +100,29 @@ app.put("/lessons/:_id", async function (request, response) {
 
 });
 
+// Challenge Task: Searching lessons by keyword
+
+app.get("/search/:keyword", async function (request, response) {
+
+    let collection = db.collection("lessons");
+
+    let keyword = request.params.keyword;
+
+    let results = await collection.find({
+        $or: [
+            { subject: { $regex: keyword, $options: "i" } },
+            { location: { $regex: keyword, $options: "i" } },
+            { price: Number(keyword) || -1 },
+            { spaces: Number(keyword) || -1 }
+        ]
+    }).toArray();
+
+    response.send(results);
+
+});
+
+
+
 // Sets port for server
 const port = process.env.PORT || 3000;
 
